@@ -3,3 +3,39 @@
 @media(max-width:1100px){.sidebar{width:220px}.main-area{margin-left:220px}.content-wrap{padding:28px 24px}.topbar{padding:0 24px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}.status-chart-wrap{justify-content:flex-start;gap:45px}}
 @media(max-width:700px){.sidebar{transform:translateX(-100%);transition:transform .25s;width:260px;box-shadow:15px 0 35px #11182725}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.topbar{height:58px;padding:0 16px;gap:12px}.mobile-menu{display:block}.breadcrumb{margin-right:auto;font-size:10px}.topbar-actions{gap:11px}.environment{display:none}.content-wrap{padding:23px 15px 18px}.page-heading{align-items:flex-start;flex-direction:column;margin-bottom:19px}.page-heading h1{font-size:23px}.heading-actions{width:100%;justify-content:space-between}.welcome-strip{padding:22px 20px;min-height:145px}.welcome-strip h2{font-size:21px}.welcome-strip p{max-width:250px;line-height:1.5}.welcome-art{position:absolute;right:-44px;opacity:.45}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-top{font-size:10px}.stat-value{font-size:23px;margin:9px 0 6px}.stat-foot{font-size:9px}.dashboard-grid{gap:10px}.panel{padding:15px}.status-chart-wrap{justify-content:space-around;gap:10px}.donut-chart{width:125px;height:125px}.donut-chart:before{width:87px;height:87px}.legend-list{gap:12px}.ranking-row{grid-template-columns:17px 29px minmax(90px,1fr) 50px 17px;gap:7px}.rank-person strong{font-size:9px}.rank-person span{font-size:8px}.rank-bar{height:4px}.filters-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cards{grid-template-columns:1fr}.app-footer{gap:8px;flex-direction:column}.notification-button{display:none}}
 @media(max-width:390px){.stats-grid{grid-template-columns:1fr 1fr}.stat-card{padding:11px}.stat-top{font-size:9px}.stat-icon{width:27px;height:27px}.donut-chart{width:110px;height:110px}.donut-chart:before{width:76px;height:76px}.legend-list{min-width:100px}.legend-list div{font-size:9px}.demo-label{font-size:7px}}
+
+
+/* Paleta institucional azul y blanco: sin tonos neón ni acentos morados. */
+:root{
+  --ink:#172b45;--muted:#68788d;--line:#e3eaf2;--surface:#ffffff;
+  --canvas:#f4f7fb;--primary:#285b91;--primary-dark:#1d456f;
+  --sidebar:#142b45;--sidebar-muted:#b8c7d8;--green:#376f9f;
+  --orange:#527fa8;--blue:#376f9f;--shadow:0 5px 20px rgba(28,55,84,.06)
+}
+.brand-mark{background:linear-gradient(145deg,#527fa8,#285b91);box-shadow:none}
+.nav-link.active{background:#ffffff18;box-shadow:inset 3px 0 #a9c7e4}
+.nav-icon,.active .nav-icon{color:#c5d8ea}
+.help-icon{border-color:#a9c7e4;color:#d5e5f4}
+.avatar,.top-avatar{background:#e6eef7;color:#285b91}
+.environment i{background:#5b88b3;box-shadow:none}
+.eyebrow,.text-button{color:#285b91}
+.button-primary{background:#285b91;box-shadow:0 3px 8px rgba(40,91,145,.12)}
+.button-primary:hover{background:#1d456f}
+.button-light{background:#edf2f7;color:#40566e}
+.welcome-strip{background:linear-gradient(105deg,#173653 0%,#234f78 58%,#356b99 100%)}
+.welcome-kicker{color:#d1e2f1}
+.welcome-strip p{color:#e0eaf3}
+.orbit-two{border-color:#c4d9eb}
+.orbit-core{background:linear-gradient(145deg,#6f98bd,#285b91);box-shadow:none}
+.spark{color:#e4eef7}
+.demo-label{color:#315f89;background:#eaf1f8}
+.stat-icon.purple,.stat-icon.orange,.stat-icon.blue,.stat-icon.green{background:#eaf1f8;color:#315f89}
+.purple-dot,.orange-dot,.blue-dot,.green-dot{background:#527fa8}
+.avatar-violet,.avatar-blue,.avatar-peach,.avatar-green{background:#e7eff7;color:#315f89}
+.rank-bar i{background:linear-gradient(90deg,#789abb,#315f89)}
+.donut-chart{background:conic-gradient(#285b91 0 25%,#527fa8 25% 43.75%,#91abc4 43.75% 100%)}
+.dot-open,.dot-progress,.dot-closed{background:#527fa8}
+.severity.high,.severity.medium,.status-open,.status-progress,.status-closed{background:#eaf1f8;color:#315f89}
+.filters-grid input:focus,.filters-grid select:focus{border-color:#789abb;box-shadow:0 0 0 3px rgba(40,91,145,.10)}
+.empty-icon,.report-icon{background:#eaf1f8;color:#315f89}
+.toast{background:#173653;box-shadow:0 8px 22px rgba(23,54,83,.16)}
