@@ -65,11 +65,15 @@ function updateProfile(profile, user) {
 }
 
 async function loadCatalogs() {
+  const isManager = ["admin", "supervisor"].includes(currentProfile?.roles?.codigo);
+  const consultantQuery = isManager
+    ? supabase.from("consultores").select("id,nombres,apellidos").eq("estado", "activo").order("nombres")
+    : Promise.resolve({ data: [], error: null });
   const results = await Promise.all([
     supabase.from("categorias").select("id,nombre").eq("activa", true).order("nombre"),
     supabase.from("prioridades").select("id,nombre,nivel").order("nivel"),
     supabase.from("estados_incidencia").select("id,codigo,nombre").eq("codigo", "registrada").single(),
-    supabase.from("consultores").select("id,nombres,apellidos").eq("estado", "activo").order("nombres")
+    consultantQuery
   ]);
 
   for (const result of results) {
@@ -81,6 +85,7 @@ async function loadCatalogs() {
   registeredStatusId = results[2].data.id;
 
   const consultantSelect = document.getElementById("incidentConsultant");
+  consultantSelect.closest("label").hidden = !isManager;
   const noConsultant = document.createElement("option");
   noConsultant.value = "";
   noConsultant.textContent = "Sin asignar";
@@ -168,7 +173,7 @@ async function activateApplication(user) {
   currentUser = user;
   const profileResult = await supabase
     .from("perfiles")
-    .select("nombres,apellidos,roles(codigo,nombre)")
+    .select("nombres,apellidos,consultor_id,roles(codigo,nombre)")
     .eq("id", user.id)
     .single();
 
@@ -185,6 +190,9 @@ async function activateApplication(user) {
 }
 
 function openIncidentForm() {
+  if (!currentUser || !currentProfile) return;
+  const isManager = ["admin", "supervisor"].includes(currentProfile.roles?.codigo);
+  document.getElementById("incidentConsultant").closest("label").hidden = !isManager;
   incidentFormPanel.hidden = false;
   showMessage(incidentFormMessage, "", false);
   document.getElementById("incidentTitle").focus();
@@ -229,7 +237,9 @@ incidentForm.addEventListener("submit", async (event) => {
     categoria_id: document.getElementById("incidentCategory").value,
     prioridad_id: Number(document.getElementById("incidentPriority").value),
     estado_id: registeredStatusId,
-    consultor_id: document.getElementById("incidentConsultant").value || null,
+    consultor_id: ["admin", "supervisor"].includes(currentProfile?.roles?.codigo)
+      ? (document.getElementById("incidentConsultant").value || null)
+      : (currentProfile?.consultor_id || null),
     reportado_por: currentUser.id
   };
 
