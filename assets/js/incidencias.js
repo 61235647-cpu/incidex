@@ -136,6 +136,14 @@ function renderIncidents() {
       makeCell(incident.estados_incidencia && incident.estados_incidencia.nombre),
       makeCell(date)
     );
+    const actionCell = document.createElement("td");
+    const followupButton = document.createElement("button");
+    followupButton.type = "button";
+    followupButton.className = "table-action";
+    followupButton.textContent = "Ver historial";
+    followupButton.dataset.followupId = incident.id;
+    actionCell.appendChild(followupButton);
+    row.appendChild(actionCell);
     incidentRows.appendChild(row);
   });
 
