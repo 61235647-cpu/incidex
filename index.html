@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/app.js" defer></script>
+  <script type="module" src="assets/js/incidencias.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -23,7 +24,7 @@
       <div class="workspace-label">ESPACIO DE TRABAJO</div>
       <nav class="main-nav" aria-label="Navegación principal">
         <a class="nav-link active" href="#dashboard" data-view="dashboard"><span class="nav-icon">▦</span> Tablero</a>
-        <a class="nav-link" href="#incidencias" data-view="incidencias"><span class="nav-icon">◎</span> Incidencias <span class="nav-count">08</span></a>
+        <a class="nav-link" href="#incidencias" data-view="incidencias"><span class="nav-icon">◎</span> Incidencias <span class="nav-count" id="incidentCount">0</span></a>
         <a class="nav-link" href="#consultores" data-view="consultores"><span class="nav-icon">♙</span> Consultores</a>
         <a class="nav-link" href="#disenos" data-view="disenos"><span class="nav-icon">▤</span> Diseños</a>
         <div class="nav-divider"></div>
@@ -38,9 +39,9 @@
           <p>Consulta con el equipo administrador de INCIDEX.</p>
         </div>
         <div class="profile">
-          <div class="avatar">EC</div>
-          <div class="profile-info"><strong>Equipo de Contenidos</strong><span>Vista de demostración</span></div>
-          <span class="profile-menu" aria-hidden="true">•••</span>
+          <div class="avatar" id="profileAvatar">IN</div>
+          <div class="profile-info"><strong id="profileName">Usuario</strong><span id="profileRole">Sin sesión</span></div>
+          <button class="profile-menu" id="logoutButton" type="button" aria-label="Cerrar sesión">Salir</button>
         </div>
       </div>
     </aside>
@@ -52,7 +53,7 @@
         <div class="topbar-actions">
           <span class="environment"><i></i> Entorno de trabajo</span>
           <button class="icon-button notification-button" aria-label="Notificaciones" title="Notificaciones">♧</button>
-          <div class="top-avatar">EC</div>
+          <div class="top-avatar" id="topAvatar">IN</div>
         </div>
       </header>
 
@@ -102,10 +103,48 @@
         </section>
 
         <section class="view-section" id="view-incidencias">
-          <div class="page-heading"><div><div class="eyebrow">SEGUIMIENTO</div><h1>Incidencias</h1><p>Registro y seguimiento de observaciones por consultor y diseño.</p></div><button class="button button-primary" id="newIncidentButton">＋ Nueva incidencia</button></div>
-          <div class="panel filter-panel"><div class="filter-heading"><strong>Filtrar registros</strong><span>Busca por fecha, consultor, diseño o estado.</span></div><div class="filters-grid"><label>Consultor<input type="search" placeholder="Nombre del consultor"></label><label>Estado<select><option value="">Todos los estados</option><option>Abierta</option><option>En corrección</option><option>Cerrada</option></select></label><label>Desde<input type="date"></label><label>Hasta<input type="date"></label></div><div class="filter-actions"><button class="button button-light" id="clearFilters">Limpiar filtros</button><button class="button button-primary" id="applyFilters">Aplicar filtros</button></div></div>
-          <div class="panel empty-panel"><div class="empty-icon">◎</div><h2>Tu registro central de incidencias</h2><p>En la siguiente etapa conectaremos esta vista con MySQL para guardar, editar y consultar registros reales.</p><button class="button button-primary" id="emptyNewIncident">＋ Registrar incidencia</button></div>
-        </section>
+  <div class="page-heading">
+    <div><div class="eyebrow">SEGUIMIENTO</div><h1>Incidencias</h1><p>Registra observaciones y consulta su estado de seguimiento.</p></div>
+    <button class="button button-primary" id="newIncidentButton" type="button">＋ Nueva incidencia</button>
+  </div>
+
+  <div class="panel incident-form-panel" id="incidentFormPanel" hidden>
+    <div class="panel-heading"><div><h2>Registrar nueva incidencia</h2><p>Completa los datos para guardar el registro en INCIDEX.</p></div></div>
+    <form id="incidentForm">
+      <div class="incident-fields">
+        <label>Título de la incidencia<input id="incidentTitle" name="titulo" type="text" maxlength="180" required placeholder="Ej. Error en una guía de aprendizaje"></label>
+        <label>Categoría<select id="incidentCategory" name="categoria_id" required><option value="">Cargando categorías…</option></select></label>
+        <label>Prioridad<select id="incidentPriority" name="prioridad_id" required><option value="">Cargando prioridades…</option></select></label>
+        <label>Consultor<select id="incidentConsultant" name="consultor_id"><option value="">Sin asignar</option></select></label>
+        <label class="field-wide">Descripción<textarea id="incidentDescription" name="descripcion" rows="4" maxlength="5000" required placeholder="Describe qué ocurrió, dónde se presenta y qué se necesita corregir."></textarea></label>
+      </div>
+      <p class="form-message" id="incidentFormMessage" role="status" aria-live="polite"></p>
+      <div class="form-actions">
+        <button class="button button-light" id="cancelIncidentButton" type="button">Cancelar</button>
+        <button class="button button-primary" id="saveIncidentButton" type="submit">Guardar incidencia</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel filter-panel">
+    <div class="filter-heading"><strong>Filtrar registros</strong><span>Busca por consultor, título, estado o fecha.</span></div>
+    <div class="filters-grid">
+      <label>Consultor o título<input id="filterConsultor" type="search" placeholder="Escribe para buscar"></label>
+      <label>Estado<select id="filterEstado"><option value="">Todos los estados</option><option>Registrada</option><option>Asignada</option><option>En proceso</option><option>En revisión</option><option>Resuelta</option><option>Cerrada</option><option>Cancelada</option></select></label>
+      <label>Desde<input id="filterDesde" type="date"></label>
+      <label>Hasta<input id="filterHasta" type="date"></label>
+    </div>
+    <div class="filter-actions"><button class="button button-light" id="clearFilters" type="button">Limpiar filtros</button></div>
+  </div>
+
+  <div class="panel incident-list-panel">
+    <div class="panel-heading"><div><h2>Registros de incidencias</h2><p>Incidencias guardadas en la base de datos.</p></div></div>
+    <div class="empty-panel incident-empty" id="incidentEmpty"><div class="empty-icon">◎</div><h2>Aún no hay incidencias registradas</h2><p>Cuando registres una incidencia, aparecerá en esta lista.</p><button class="button button-primary" id="emptyNewIncident" type="button">＋ Registrar incidencia</button></div>
+    <div class="table-scroll" id="incidentTableWrap" hidden>
+      <table><thead><tr><th>CÓDIGO</th><th>TÍTULO</th><th>CONSULTOR</th><th>CATEGORÍA</th><th>PRIORIDAD</th><th>ESTADO</th><th>FECHA</th></tr></thead><tbody id="incidentRows"></tbody></table>
+    </div>
+  </div>
+</section>
 
         <section class="view-section" id="view-consultores"><div class="page-heading"><div><div class="eyebrow">DIRECTORIO</div><h1>Consultores</h1><p>Administra la información de los consultores externos.</p></div><button class="button button-primary" data-notice="El formulario de consultores se habilitará al conectar la base de datos.">＋ Nuevo consultor</button></div><div class="panel empty-panel"><div class="empty-icon">♙</div><h2>Gestión de consultores</h2><p>Aquí se registrarán y mantendrán los consultores externos, según el requisito RF02.</p></div></section>
         <section class="view-section" id="view-disenos"><div class="page-heading"><div><div class="eyebrow">CATÁLOGO</div><h1>Diseños instruccionales</h1><p>Organiza los diseños asociados a cada consultor.</p></div><button class="button button-primary" data-notice="El formulario de diseños se habilitará al conectar la base de datos.">＋ Nuevo diseño</button></div><div class="panel empty-panel"><div class="empty-icon">▤</div><h2>Gestión de diseños</h2><p>Esta sección permitirá registrar y mantener los diseños instruccionales, según el requisito RF03.</p></div></section>
@@ -116,5 +155,19 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="auth-gate" id="authGate" hidden>
+    <div class="auth-card">
+      <div class="auth-brand"><span class="brand-mark">i</span><div><strong>INCIDEX</strong><small>ACCESO INSTITUCIONAL</small></div></div>
+      <h1>Iniciar sesión</h1>
+      <p>Ingresa con la cuenta registrada en Supabase para acceder al sistema.</p>
+      <form id="loginForm">
+        <label>Correo electrónico<input id="loginEmail" type="email" autocomplete="username" required placeholder="usuario@certus.edu.pe"></label>
+        <label>Contraseña<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></label>
+        <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+        <button class="button button-primary auth-submit" id="loginButton" type="submit">Ingresar a INCIDEX</button>
+      </form>
+    </div>
+  </div>
 </body>
 </html>
