@@ -201,10 +201,24 @@ function renderDashboard() {
   const rows = state.incidents;
   const status = (name) => rows.filter((item) => item.estados_incidencia?.nombre?.toLocaleLowerCase("es") === name).length;
   const open = rows.filter((item) => !["resuelta","cerrada","cancelada"].includes(item.estados_incidencia?.nombre?.toLocaleLowerCase("es")));
+  const progress = status("en proceso") + status("en revisión");
+  const closed = status("cerrada") + status("resuelta") + status("cancelada");
   $("totalIncidentsValue").textContent = String(rows.length);
   $("openIncidentsValue").textContent = String(open.length);
-  $("progressIncidentsValue").textContent = String(status("en proceso") + status("en revisión"));
-  $("closedIncidentsValue").textContent = String(status("cerrada") + status("resuelta"));
+  $("progressIncidentsValue").textContent = String(progress);
+  $("closedIncidentsValue").textContent = String(closed);
+  $("dashboardTotalDonut").textContent = String(rows.length);
+  $("dashboardOpenLegend").textContent = String(open.length);
+  $("dashboardProgressLegend").textContent = String(progress);
+  $("dashboardClosedLegend").textContent = String(closed);
+  const donut = document.querySelector(".donut-chart");
+  if (donut) {
+    const total = Math.max(1, rows.length);
+    const openPct = open.length / total * 100;
+    const progressPct = progress / total * 100;
+    const closedPct = closed / total * 100;
+    donut.style.background = "conic-gradient(#285b91 0 " + openPct + "%, #527fa8 " + openPct + "% " + (openPct + progressPct) + "%, #91abc4 " + (openPct + progressPct) + "% " + (openPct + progressPct + closedPct) + "%)";
+  }
   $("dashboardRecentRows").replaceChildren();
   rows.slice(0,5).forEach((item) => {
     const tr = document.createElement("tr");
