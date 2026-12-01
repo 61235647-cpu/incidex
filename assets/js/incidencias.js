@@ -15,6 +15,11 @@ const incidentCount = document.getElementById("incidentCount");
 
 let supabase;
 let currentUser;
+let currentProfile;
+
+export function getSupabaseClient() { return supabase; }
+export function getCurrentUser() { return currentUser; }
+export function getCurrentProfile() { return currentProfile; }
 let currentIncidents = [];
 let registeredStatusId;
 
@@ -148,6 +153,7 @@ async function loadIncidents() {
   if (result.error) throw result.error;
   currentIncidents = result.data || [];
   renderIncidents();
+  window.dispatchEvent(new CustomEvent("incidex:data-updated"));
 }
 
 async function activateApplication(user) {
@@ -162,10 +168,12 @@ async function activateApplication(user) {
     throw new Error("La cuenta inició sesión, pero no se pudo leer su perfil de INCIDEX. Verifica que tenga un registro activo en la tabla perfiles.");
   }
 
+  currentProfile = profileResult.data;
   updateProfile(profileResult.data, user);
   authGate.hidden = true;
   await loadCatalogs();
   await loadIncidents();
+  window.dispatchEvent(new CustomEvent("incidex:ready", { detail: { user, profile: currentProfile } }));
 }
 
 function openIncidentForm() {
