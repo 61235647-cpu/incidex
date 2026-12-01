@@ -91,3 +91,14 @@
   #view-reportes .page-heading{align-items:flex-start}
   .table-action{padding:7px 9px}
 }
+
+
+/* Historial de seguimiento de incidencias */
+.followup-timeline{display:flex;flex-direction:column;gap:0;margin:4px 0 22px;border-left:2px solid #dce6f0;padding-left:18px}
+.followup-entry{position:relative;padding:0 0 18px 4px}
+.followup-entry:before{content:"";position:absolute;left:-25px;top:4px;width:10px;height:10px;border-radius:50%;background:#527fa8;border:2px solid #fff;box-shadow:0 0 0 1px #9fb5ca}
+.followup-entry strong{display:block;color:#263f5a;font-size:11px;margin-bottom:4px}
+.followup-entry p{margin:0;color:#61748a;font-size:11px;line-height:1.6;white-space:pre-wrap}
+.followup-meta{display:flex;gap:9px;flex-wrap:wrap;color:#8a98a9;font-size:9px;margin-bottom:5px}
+#followupStatusField{display:flex;flex-direction:column;gap:7px;color:#53677f;font-size:11px;font-weight:600}
+#followupStatus{height:38px;border:1px solid #dce5ef;border-radius:8px;padding:0 10px;background:#fff;color:#172b45}
