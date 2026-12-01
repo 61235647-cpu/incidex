@@ -70,3 +70,24 @@
 .auth-submit{width:100%;margin-top:4px}
 .button:disabled{opacity:.6;cursor:wait;transform:none}
 @media(max-width:700px){.incident-fields{grid-template-columns:1fr}.field-wide{grid-column:auto}.auth-card{padding:24px}}
+
+
+/* Módulos de gestión: tablas, formularios y acciones con estilo institucional. */
+.table-action{
+  border:1px solid #d8e3ef;background:#f4f7fb;color:#285b91;
+  border-radius:7px;padding:6px 10px;font:600 11px "DM Sans",sans-serif;
+  cursor:pointer
+}
+.table-action:hover{background:#e7eff7;border-color:#a9bfd6}
+.table-action:focus-visible{outline:3px solid #b7cde2;outline-offset:2px}
+.muted-note,.empty-note{color:#748399;font-size:12px;line-height:1.6;padding:12px 0}
+.empty-note{text-align:center}
+#reportResultCount{color:#68788d;font-size:11px;margin-right:auto}
+#view-consultores table,#view-disenos table,#view-reportes table{min-width:760px}
+#view-reportes .page-heading{align-items:center}
+#view-consultores .incident-form-panel,#view-disenos .incident-form-panel{margin-bottom:16px}
+#view-consultores .incident-list-panel,#view-disenos .incident-list-panel,#view-reportes .incident-list-panel{margin-bottom:16px}
+@media(max-width:700px){
+  #view-reportes .page-heading{align-items:flex-start}
+  .table-action{padding:7px 9px}
+}
