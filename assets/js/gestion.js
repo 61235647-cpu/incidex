@@ -200,7 +200,7 @@ async function loadIncidentsForReports() {
 function renderDashboard() {
   const rows = state.incidents;
   const status = (name) => rows.filter((item) => item.estados_incidencia?.nombre?.toLocaleLowerCase("es") === name).length;
-  const open = rows.filter((item) => !["resuelta","cerrada","cancelada"].includes(item.estados_incidencia?.nombre?.toLocaleLowerCase("es")));
+  const open = rows.filter((item) => ["registrada","asignada"].includes(item.estados_incidencia?.nombre?.toLocaleLowerCase("es")));
   const progress = status("en proceso") + status("en revisión");
   const closed = status("cerrada") + status("resuelta") + status("cancelada");
   $("totalIncidentsValue").textContent = String(rows.length);
