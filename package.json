@@ -1,0 +1,10 @@
+{
+  "name": "incidex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "INCIDEX - gestión y seguimiento de incidencias",
+  "scripts": {
+    "dev": "netlify dev"
+  }
+}
