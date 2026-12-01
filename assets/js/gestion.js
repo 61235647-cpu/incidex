@@ -64,6 +64,7 @@ function renderConsultants() {
   if (count) count.textContent = String(state.consultants.length);
 }
 function openConsultantForm(person = null) {
+  if (!canManage()) return;
   $("consultantForm").reset();
   $("consultantId").value = person?.id || "";
   $("consultantFormTitle").textContent = person ? "Editar consultor" : "Registrar consultor";
@@ -77,6 +78,10 @@ function openConsultantForm(person = null) {
 }
 async function saveConsultant(event) {
   event.preventDefault();
+  if (!canManage()) {
+    message("consultantFormMessage", "Tu rol no permite administrar consultores.", true);
+    return;
+  }
   const id = $("consultantId").value;
   const payload = {
     codigo: $("consultantCodigo").value.trim(),
@@ -147,6 +152,7 @@ function renderDesigns() {
   $("designTableWrap").hidden = state.designs.length === 0;
 }
 function openDesignForm(design = null) {
+  if (!canManage()) return;
   $("designForm").reset();
   $("designId").value = design?.id || "";
   $("designFormTitle").textContent = design ? "Editar diseño" : "Registrar diseño";
@@ -161,6 +167,10 @@ function openDesignForm(design = null) {
 }
 async function saveDesign(event) {
   event.preventDefault();
+  if (!canManage()) {
+    message("designFormMessage", "Tu rol no permite administrar diseños.", true);
+    return;
+  }
   const id = $("designId").value;
   const payload = {
     titulo: $("designTitle").value.trim(),
@@ -330,7 +340,9 @@ async function activate() {
   if (!state.supabase || !state.user) return;
   setFormAccess();
   try {
-    await Promise.all([loadConsultants(),loadDesigns(),loadIncidentsForReports()]);
+    const tasks = [loadIncidentsForReports()];
+    if (canManage()) tasks.push(loadConsultants(), loadDesigns());
+    await Promise.all(tasks);
   } catch (error) {
     console.error("INCIDEX: no se pudieron cargar los módulos de gestión",error);
     notify("No se pudieron cargar algunos datos. Revisa los permisos y la conexión.");
