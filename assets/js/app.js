@@ -15,8 +15,31 @@
     reportes: 'Reportes'
   };
 
+  let currentRole = null;
+  const roleViews = {
+    admin: new Set(['dashboard', 'incidencias', 'consultores', 'disenos', 'reportes']),
+    supervisor: new Set(['dashboard', 'incidencias', 'consultores', 'disenos', 'reportes']),
+    consultor: new Set(['dashboard', 'incidencias'])
+  };
+
+  function canOpenView(view) {
+    return Boolean(currentRole && roleViews[currentRole]?.has(view));
+  }
+
+  function applyRoleNavigation() {
+    navLinks.forEach(link => {
+      link.hidden = !canOpenView(link.dataset.view);
+    });
+    document.querySelectorAll('[data-go]').forEach(button => {
+      button.hidden = !canOpenView(button.dataset.go);
+    });
+  }
+
   function showView(view) {
-    if (!titles[view]) view = 'dashboard';
+    if (!titles[view] || (currentRole && !canOpenView(view))) {
+      view = 'dashboard';
+      if (currentRole) notify('Tu rol no tiene acceso a ese módulo.');
+    }
     sections.forEach(section => section.classList.toggle('active', section.id === 'view-' + view));
     navLinks.forEach(link => {
       const selected = link.dataset.view === view;
@@ -62,6 +85,18 @@
     }).format(new Date());
   }
 
+
+  window.addEventListener('incidex:ready', event => {
+    currentRole = event.detail?.profile?.roles?.codigo || null;
+    applyRoleNavigation();
+    const requestedView = location.hash.replace('#', '');
+    showView(canOpenView(requestedView) ? requestedView : 'dashboard');
+  });
+
+  window.addEventListener('hashchange', () => {
+    const requestedView = location.hash.replace('#', '');
+    showView(canOpenView(requestedView) ? requestedView : 'dashboard');
+  });
 
   const initialView = location.hash.replace('#', '');
   showView(titles[initialView] ? initialView : 'dashboard');
