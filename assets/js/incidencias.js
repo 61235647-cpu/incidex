@@ -3,6 +3,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const authGate = document.getElementById("authGate");
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
+const loginButton = document.getElementById("loginButton");
+loginButton.disabled = true;
 const incidentFormPanel = document.getElementById("incidentFormPanel");
 const incidentForm = document.getElementById("incidentForm");
 const incidentFormMessage = document.getElementById("incidentFormMessage");
@@ -251,6 +253,7 @@ async function start() {
     supabase = createClient(config.url, config.anonKey, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
+    loginButton.disabled = false;
 
     const sessionResult = await supabase.auth.getSession();
     if (sessionResult.error) throw sessionResult.error;
@@ -261,14 +264,19 @@ async function start() {
       showAuthGate("Ingresa con tu correo y contraseña institucionales.", false);
     }
   } catch (error) {
-    showAuthGate(error.message || "No se pudo iniciar la conexión.", true);
-    loginForm.hidden = true;
+    showAuthGate("No se pudo conectar con Supabase: " + (error.message || "Error de configuración.") + " Puedes revisar el correo y la contraseña cuando se restablezca la conexión.", true);
+    loginForm.hidden = false;
+    loginButton.disabled = true;
   }
 }
 
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submitButton = document.getElementById("loginButton");
+  if (!supabase) {
+    showMessage(loginMessage, "La conexión con Supabase todavía no está disponible. Inténtalo nuevamente en unos momentos.", true);
+    return;
+  }
   submitButton.disabled = true;
   showMessage(loginMessage, "Validando acceso…", false);
 
