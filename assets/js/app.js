@@ -62,19 +62,6 @@
     }).format(new Date());
   }
 
-  const openIncidentNotice = () => notify('El formulario de registro se implementará junto con la conexión a MySQL.');
-  ['newIncidentButton', 'emptyNewIncident'].forEach(id => {
-    document.getElementById(id)?.addEventListener('click', openIncidentNotice);
-  });
-
-  document.getElementById('clearFilters')?.addEventListener('click', () => {
-    document.querySelectorAll('#view-incidencias input, #view-incidencias select')
-      .forEach(field => { field.value = ''; });
-    notify('Filtros limpiados.');
-  });
-  document.getElementById('applyFilters')?.addEventListener('click', () => {
-    notify('Los filtros se activarán al conectar los registros de MySQL.');
-  });
 
   const initialView = location.hash.replace('#', '');
   showView(titles[initialView] ? initialView : 'dashboard');
