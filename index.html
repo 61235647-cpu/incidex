@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/app.js" defer></script>
   <script type="module" src="assets/js/incidencias.js"></script>
+  <script type="module" src="assets/js/gestion.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -71,16 +72,15 @@
 
           <div class="section-title-row"><div><h2>Indicadores principales</h2><p>Vista rápida del estado de seguimiento</p></div><span class="demo-label">DATOS DE MUESTRA</span></div>
           <div class="stats-grid">
-            <article class="stat-card"><div class="stat-top"><span>Total de incidencias</span><span class="stat-icon purple">◎</span></div><strong class="stat-value">48</strong><span class="stat-foot"><i class="dot purple-dot"></i> Registros del periodo</span></article>
-            <article class="stat-card"><div class="stat-top"><span>Abiertas</span><span class="stat-icon orange">◷</span></div><strong class="stat-value">12</strong><span class="stat-foot"><i class="dot orange-dot"></i> Requieren atención</span></article>
-            <article class="stat-card"><div class="stat-top"><span>En corrección</span><span class="stat-icon blue">↻</span></div><strong class="stat-value">09</strong><span class="stat-foot"><i class="dot blue-dot"></i> En seguimiento</span></article>
-            <article class="stat-card"><div class="stat-top"><span>Cerradas</span><span class="stat-icon green">✓</span></div><strong class="stat-value">27</strong><span class="stat-foot"><i class="dot green-dot"></i> Resueltas</span></article>
+            <article class="stat-card"><div class="stat-top"><span>Total de incidencias</span><span class="stat-icon purple">◎</span></div><strong class="stat-value" id="totalIncidentsValue">0</strong><span class="stat-foot"><i class="dot purple-dot"></i> Registros del periodo</span></article>
+            <article class="stat-card"><div class="stat-top"><span>Abiertas</span><span class="stat-icon orange">◷</span></div><strong class="stat-value" id="openIncidentsValue">0</strong><span class="stat-foot"><i class="dot orange-dot"></i> Requieren atención</span></article>
+            <article class="stat-card"><div class="stat-top"><span>En corrección</span><span class="stat-icon blue">↻</span></div><strong class="stat-value" id="progressIncidentsValue">0</strong><span class="stat-foot"><i class="dot blue-dot"></i> En seguimiento</span></article>
+            <article class="stat-card"><div class="stat-top"><span>Cerradas</span><span class="stat-icon green">✓</span></div><strong class="stat-value" id="closedIncidentsValue">0</strong><span class="stat-foot"><i class="dot green-dot"></i> Resueltas</span></article>
           </div>
 
           <div class="dashboard-grid">
             <section class="panel ranking-panel"><div class="panel-heading"><div><h2>Consultores con más incidencias</h2><p>Ranking referencial por cantidad de registros</p></div><span class="panel-menu">•••</span></div>
-              <div class="ranking-list">
-                <div class="ranking-row"><span class="rank-number">01</span><div class="consultant-avatar avatar-violet">MR</div><div class="rank-person"><strong>María Ramírez</strong><span>Diseño instruccional</span></div><div class="rank-bar"><i style="width:88%"></i></div><strong class="rank-total">12</strong></div>
+              <div class="ranking-list" id="dashboardRanking"><p class="muted-note">Cargando información…</p></div><div class="rank-person"><strong>María Ramírez</strong><span>Diseño instruccional</span></div><div class="rank-bar"><i style="width:88%"></i></div><strong class="rank-total">12</strong></div>
                 <div class="ranking-row"><span class="rank-number">02</span><div class="consultant-avatar avatar-blue">JC</div><div class="rank-person"><strong>Jorge Castillo</strong><span>Diseño instruccional</span></div><div class="rank-bar"><i style="width:65%"></i></div><strong class="rank-total">9</strong></div>
                 <div class="ranking-row"><span class="rank-number">03</span><div class="consultant-avatar avatar-peach">AL</div><div class="rank-person"><strong>Ana López</strong><span>Diseño instruccional</span></div><div class="rank-bar"><i style="width:43%"></i></div><strong class="rank-total">6</strong></div>
                 <div class="ranking-row"><span class="rank-number">04</span><div class="consultant-avatar avatar-green">DP</div><div class="rank-person"><strong>Diego Pérez</strong><span>Diseño instruccional</span></div><div class="rank-bar"><i style="width:28%"></i></div><strong class="rank-total">4</strong></div>
@@ -94,11 +94,7 @@
           </div>
 
           <section class="panel recent-panel"><div class="panel-heading"><div><h2>Incidencias recientes</h2><p>Últimos registros del sistema</p></div><button class="text-button" data-go="incidencias">Ver todas <span>→</span></button></div>
-            <div class="table-scroll"><table><thead><tr><th>CONSULTOR</th><th>DISEÑO</th><th>TIPO DE INCIDENCIA</th><th>FECHA</th><th>GRAVEDAD</th><th>ESTADO</th></tr></thead><tbody>
-              <tr><td><div class="table-person"><span class="mini-avatar avatar-violet">MR</span><strong>María Ramírez</strong></div></td><td>Guía de aprendizaje</td><td>Formato Minedu</td><td>24 nov. 2026</td><td><span class="severity high">Alta</span></td><td><span class="status-pill status-open">Abierta</span></td></tr>
-              <tr><td><div class="table-person"><span class="mini-avatar avatar-blue">JC</span><strong>Jorge Castillo</strong></div></td><td>Ficha de sesión</td><td>Contenido incompleto</td><td>23 nov. 2026</td><td><span class="severity medium">Media</span></td><td><span class="status-pill status-progress">En corrección</span></td></tr>
-              <tr><td><div class="table-person"><span class="mini-avatar avatar-peach">AL</span><strong>Ana López</strong></div></td><td>Sílabo</td><td>Fuera de plazo</td><td>22 nov. 2026</td><td><span class="severity high">Alta</span></td><td><span class="status-pill status-closed">Cerrada</span></td></tr>
-            </tbody></table></div>
+            <div class="table-scroll"><table><thead><tr><th>CONSULTOR</th><th>INCIDENCIA</th><th>CATEGORÍA</th><th>FECHA</th><th>PRIORIDAD</th><th>ESTADO</th></tr></thead><tbody id="dashboardRecentRows"></tbody></table></div><div class="empty-note" id="dashboardEmptyRecent" hidden>No hay incidencias registradas todavía.</div>
           </section>
         </section>
 
@@ -146,9 +142,70 @@
   </div>
 </section>
 
-        <section class="view-section" id="view-consultores"><div class="page-heading"><div><div class="eyebrow">DIRECTORIO</div><h1>Consultores</h1><p>Administra la información de los consultores externos.</p></div><button class="button button-primary" data-notice="El formulario de consultores se habilitará al conectar la base de datos.">＋ Nuevo consultor</button></div><div class="panel empty-panel"><div class="empty-icon">♙</div><h2>Gestión de consultores</h2><p>Aquí se registrarán y mantendrán los consultores externos, según el requisito RF02.</p></div></section>
-        <section class="view-section" id="view-disenos"><div class="page-heading"><div><div class="eyebrow">CATÁLOGO</div><h1>Diseños instruccionales</h1><p>Organiza los diseños asociados a cada consultor.</p></div><button class="button button-primary" data-notice="El formulario de diseños se habilitará al conectar la base de datos.">＋ Nuevo diseño</button></div><div class="panel empty-panel"><div class="empty-icon">▤</div><h2>Gestión de diseños</h2><p>Esta sección permitirá registrar y mantener los diseños instruccionales, según el requisito RF03.</p></div></section>
-        <section class="view-section" id="view-reportes"><div class="page-heading"><div><div class="eyebrow">ANÁLISIS</div><h1>Reportes</h1><p>Consulta información por consultor o de manera consolidada.</p></div></div><div class="report-cards"><article class="panel report-card"><span class="report-icon">♙</span><h2>Reporte por consultor</h2><p>Consulta las incidencias asociadas a un consultor externo.</p><button class="button button-light" data-notice="El reporte estará disponible cuando conectemos la base de datos.">Preparar reporte →</button></article><article class="panel report-card"><span class="report-icon">▥</span><h2>Reporte consolidado</h2><p>Filtra incidencias por fecha, consultor, diseño y estado.</p><button class="button button-light" data-notice="El reporte estará disponible cuando conectemos la base de datos.">Preparar reporte →</button></article></div></section>
+        <section class="view-section" id="view-consultores">
+          <div class="page-heading"><div><div class="eyebrow">DIRECTORIO</div><h1>Consultores</h1><p>Administra la información de los consultores externos.</p></div><button class="button button-primary" id="newConsultantButton" data-manager-only type="button">＋ Nuevo consultor</button></div>
+          <div class="panel incident-form-panel" id="consultantFormPanel" hidden>
+            <div class="panel-heading"><div><h2 id="consultantFormTitle">Registrar consultor</h2><p>Completa los datos de identificación y contacto.</p></div></div>
+            <form id="consultantForm"><input type="hidden" id="consultantId">
+              <div class="incident-fields">
+                <label>Código<input id="consultantCodigo" required maxlength="40" placeholder="CON-001"></label>
+                <label>Nombres<input id="consultantNombres" required maxlength="120"></label>
+                <label>Apellidos<input id="consultantApellidos" required maxlength="120"></label>
+                <label>Correo electrónico<input id="consultantEmail" type="email" maxlength="180"></label>
+                <label>Teléfono<input id="consultantTelefono" maxlength="40"></label>
+                <label>Especialidad<input id="consultantEspecialidad" maxlength="120"></label>
+                <label>Empresa<input id="consultantEmpresa" maxlength="160"></label>
+                <label>Estado<select id="consultantEstado"><option value="activo">Activo</option><option value="inactivo">Inactivo</option><option value="suspendido">Suspendido</option></select></label>
+                <label>Fecha de inicio<input id="consultantFecha_inicio" type="date"></label>
+                <label>Fecha de fin<input id="consultantFecha_fin" type="date"></label>
+              </div>
+              <p class="form-message" id="consultantFormMessage" role="status" aria-live="polite"></p>
+              <div class="form-actions"><button class="button button-light" id="cancelConsultantButton" type="button">Cancelar</button><button class="button button-primary" id="saveConsultantButton" type="submit">Guardar consultor</button></div>
+            </form>
+          </div>
+          <div class="panel incident-list-panel"><div class="panel-heading"><div><h2>Directorio de consultores</h2><p>Información registrada en INCIDEX.</p></div></div>
+            <div class="empty-panel" id="consultantEmpty"><div class="empty-icon">♙</div><h2>No hay consultores registrados</h2><p>Cuando se agreguen consultores, aparecerán en este directorio.</p></div>
+            <div class="table-scroll" id="consultantTableWrap" hidden><table><thead><tr><th>CÓDIGO</th><th>CONSULTOR</th><th>CORREO</th><th>ESPECIALIDAD</th><th>EMPRESA</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="consultantRows"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-disenos">
+          <div class="page-heading"><div><div class="eyebrow">CATÁLOGO</div><h1>Diseños instruccionales</h1><p>Organiza los diseños y controla su avance.</p></div><button class="button button-primary" id="newDesignButton" data-manager-only type="button">＋ Nuevo diseño</button></div>
+          <div class="panel incident-form-panel" id="designFormPanel" hidden>
+            <div class="panel-heading"><div><h2 id="designFormTitle">Registrar diseño</h2><p>Registra el recurso y su estado de elaboración.</p></div></div>
+            <form id="designForm"><input type="hidden" id="designId">
+              <div class="incident-fields">
+                <label class="field-wide">Título<input id="designTitle" required maxlength="180" placeholder="Nombre del diseño instruccional"></label>
+                <label>Estado<select id="designStatus"><option value="pendiente">Pendiente</option><option value="en_proceso">En proceso</option><option value="en_revision">En revisión</option><option value="aprobado">Aprobado</option><option value="rechazado">Rechazado</option></select></label>
+                <label>Fecha de entrega<input id="designDueDate" type="date"></label>
+                <label class="field-wide">Enlace del recurso<input id="designUrl" type="url" placeholder="https://..."></label>
+                <label class="field-wide">Descripción<textarea id="designDescription" rows="3" maxlength="3000"></textarea></label>
+              </div>
+              <p class="form-message" id="designFormMessage" role="status" aria-live="polite"></p>
+              <div class="form-actions"><button class="button button-light" id="cancelDesignButton" type="button">Cancelar</button><button class="button button-primary" id="saveDesignButton" type="submit">Guardar diseño</button></div>
+            </form>
+          </div>
+          <div class="panel incident-list-panel"><div class="panel-heading"><div><h2>Diseños registrados</h2><p>Estado y fecha de entrega de cada diseño.</p></div></div>
+            <div class="empty-panel" id="designEmpty"><div class="empty-icon">▤</div><h2>No hay diseños registrados</h2><p>Los diseños que registres aparecerán en esta lista.</p></div>
+            <div class="table-scroll" id="designTableWrap" hidden><table><thead><tr><th>DISEÑO</th><th>DESCRIPCIÓN</th><th>ESTADO</th><th>ENTREGA</th><th>RECURSO</th><th>ACCIONES</th></tr></thead><tbody id="designRows"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-reportes">
+          <div class="page-heading"><div><div class="eyebrow">ANÁLISIS</div><h1>Reportes</h1><p>Filtra incidencias y exporta resultados para su revisión.</p></div><button class="button button-primary" id="exportReportButton" type="button">↓ Exportar CSV</button></div>
+          <div class="panel filter-panel"><div class="filter-heading"><strong>Filtros del reporte</strong><span>Busca por código, consultor, título, estado o periodo.</span></div>
+            <div class="filters-grid">
+              <label>Buscar<input id="reportSearch" type="search" placeholder="Código, consultor o título"></label>
+              <label>Estado<select id="reportStatus"><option value="">Todos los estados</option><option>Registrada</option><option>Asignada</option><option>En proceso</option><option>En revisión</option><option>Resuelta</option><option>Cerrada</option><option>Cancelada</option></select></label>
+              <label>Desde<input id="reportFrom" type="date"></label><label>Hasta<input id="reportTo" type="date"></label>
+            </div>
+            <div class="filter-actions"><span id="reportResultCount">0 resultados</span><button class="button button-light" id="clearReportFilters" type="button">Limpiar filtros</button></div>
+          </div>
+          <div class="panel incident-list-panel"><div class="panel-heading"><div><h2>Detalle de incidencias</h2><p>Los resultados respetan los permisos de tu cuenta.</p></div></div>
+            <div class="empty-panel" id="reportEmpty"><div class="empty-icon">▥</div><h2>No hay resultados para mostrar</h2><p>Cuando existan incidencias, podrás consultarlas y exportarlas.</p></div>
+            <div class="table-scroll" id="reportTableWrap" hidden><table><thead><tr><th>CÓDIGO</th><th>TÍTULO</th><th>CONSULTOR</th><th>CATEGORÍA</th><th>PRIORIDAD</th><th>ESTADO</th><th>FECHA</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+          </div>
+        </section>
 
         <footer class="app-footer"><span>INCIDEX · Gestión de incidencias</span><span>Proyecto académico · CERTUS</span></footer>
       </div>
