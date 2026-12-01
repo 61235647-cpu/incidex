@@ -70,7 +70,7 @@
             <div class="welcome-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit-core">I</span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span></div>
           </div>
 
-          <div class="section-title-row"><div><h2>Indicadores principales</h2><p>Vista rápida del estado de seguimiento</p></div><span class="demo-label">DATOS DE MUESTRA</span></div>
+          <div class="section-title-row"><div><h2>Indicadores principales</h2><p>Vista rápida del estado de seguimiento</p></div><span class="demo-label">DATOS DEL SISTEMA</span></div>
           <div class="stats-grid">
             <article class="stat-card"><div class="stat-top"><span>Total de incidencias</span><span class="stat-icon purple">◎</span></div><strong class="stat-value" id="totalIncidentsValue">0</strong><span class="stat-foot"><i class="dot purple-dot"></i> Registros del periodo</span></article>
             <article class="stat-card"><div class="stat-top"><span>Abiertas</span><span class="stat-icon orange">◷</span></div><strong class="stat-value" id="openIncidentsValue">0</strong><span class="stat-foot"><i class="dot orange-dot"></i> Requieren atención</span></article>
@@ -80,16 +80,12 @@
 
           <div class="dashboard-grid">
             <section class="panel ranking-panel"><div class="panel-heading"><div><h2>Consultores con más incidencias</h2><p>Ranking referencial por cantidad de registros</p></div><span class="panel-menu">•••</span></div>
-              <div class="ranking-list" id="dashboardRanking"><p class="muted-note">Cargando información…</p></div><div class="rank-person"><strong>María Ramírez</strong><span>Diseño instruccional</span></div><div class="rank-bar"><i style="width:88%"></i></div><strong class="rank-total">12</strong></div>
-                <div class="ranking-row"><span class="rank-number">02</span><div class="consultant-avatar avatar-blue">JC</div><div class="rank-person"><strong>Jorge Castillo</strong><span>Diseño instruccional</span></div><div class="rank-bar"><i style="width:65%"></i></div><strong class="rank-total">9</strong></div>
-                <div class="ranking-row"><span class="rank-number">03</span><div class="consultant-avatar avatar-peach">AL</div><div class="rank-person"><strong>Ana López</strong><span>Diseño instruccional</span></div><div class="rank-bar"><i style="width:43%"></i></div><strong class="rank-total">6</strong></div>
-                <div class="ranking-row"><span class="rank-number">04</span><div class="consultant-avatar avatar-green">DP</div><div class="rank-person"><strong>Diego Pérez</strong><span>Diseño instruccional</span></div><div class="rank-bar"><i style="width:28%"></i></div><strong class="rank-total">4</strong></div>
-              </div>
+              <div class="ranking-list" id="dashboardRanking"><p class="muted-note">Cargando información…</p></div>
               <button class="text-button" data-go="consultores">Ver consultores <span>→</span></button>
             </section>
 
             <section class="panel status-panel"><div class="panel-heading"><div><h2>Estado de incidencias</h2><p>Distribución de los registros</p></div></div>
-              <div class="status-chart-wrap"><div class="donut-chart"><div class="donut-center"><strong>48</strong><span>Total</span></div></div><div class="legend-list"><div><i class="legend-dot dot-open"></i><span>Abiertas</span><strong>12</strong></div><div><i class="legend-dot dot-progress"></i><span>En corrección</span><strong>09</strong></div><div><i class="legend-dot dot-closed"></i><span>Cerradas</span><strong>27</strong></div></div></div>
+              <div class="status-chart-wrap"><div class="donut-chart"><div class="donut-center"><strong id="dashboardTotalDonut">0</strong><span>Total</span></div></div><div class="legend-list"><div><i class="legend-dot dot-open"></i><span>Abiertas</span><strong id="dashboardOpenLegend">0</strong></div><div><i class="legend-dot dot-progress"></i><span>En corrección</span><strong id="dashboardProgressLegend">0</strong></div><div><i class="legend-dot dot-closed"></i><span>Cerradas</span><strong id="dashboardClosedLegend">0</strong></div></div></div>
             </section>
           </div>
 
