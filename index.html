@@ -13,6 +13,7 @@
   <script src="assets/js/app.js" defer></script>
   <script type="module" src="assets/js/incidencias.js"></script>
   <script type="module" src="assets/js/gestion.js"></script>
+  <script type="module" src="assets/js/seguimiento.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -133,8 +134,20 @@
     <div class="panel-heading"><div><h2>Registros de incidencias</h2><p>Incidencias guardadas en la base de datos.</p></div></div>
     <div class="empty-panel incident-empty" id="incidentEmpty"><div class="empty-icon">◎</div><h2>Aún no hay incidencias registradas</h2><p>Cuando registres una incidencia, aparecerá en esta lista.</p><button class="button button-primary" id="emptyNewIncident" type="button">＋ Registrar incidencia</button></div>
     <div class="table-scroll" id="incidentTableWrap" hidden>
-      <table><thead><tr><th>CÓDIGO</th><th>TÍTULO</th><th>CONSULTOR</th><th>CATEGORÍA</th><th>PRIORIDAD</th><th>ESTADO</th><th>FECHA</th></tr></thead><tbody id="incidentRows"></tbody></table>
+      <table><thead><tr><th>CÓDIGO</th><th>TÍTULO</th><th>CONSULTOR</th><th>CATEGORÍA</th><th>PRIORIDAD</th><th>ESTADO</th><th>FECHA</th><th>SEGUIMIENTO</th></tr></thead><tbody id="incidentRows"></tbody></table>
     </div>
+  </div>
+  <div class="panel incident-form-panel" id="followupPanel" hidden>
+    <div class="panel-heading"><div><h2 id="followupTitle">Seguimiento de incidencia</h2><p id="followupSubtitle">Historial de comentarios y cambios de estado.</p></div><button class="button button-light" id="closeFollowupButton" type="button">Cerrar</button></div>
+    <div class="followup-timeline" id="followupTimeline"><p class="muted-note">Cargando historial…</p></div>
+    <form id="followupForm">
+      <div class="incident-fields">
+        <label class="field-wide">Nuevo comentario<textarea id="followupComment" rows="3" maxlength="3000" required placeholder="Describe el avance, observación o acción realizada."></textarea></label>
+        <label id="followupStatusField">Actualizar estado<select id="followupStatus"><option value="">Mantener estado actual</option></select></label>
+      </div>
+      <p class="form-message" id="followupMessage" role="status" aria-live="polite"></p>
+      <div class="form-actions"><button class="button button-primary" id="saveFollowupButton" type="submit">Guardar seguimiento</button></div>
+    </form>
   </div>
 </section>
 
